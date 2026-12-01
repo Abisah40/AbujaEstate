@@ -1,0 +1,45 @@
+from django.shortcuts import render
+from django.core.mail import send_mail
+from django.conf import settings
+from .serializers import CustomFormSerializer
+from .models import CustomForm
+from AccountAuth.models import User
+from rest_framework import generics
+from rest_framework.permissions import AllowAny,IsAdminUser,IsAuthenticated
+# Create your views here.
+
+# To contact us
+class ContactUs(generics.CreateAPIView):
+    queryset = CustomForm.objects.all()
+    serializer_class = CustomFormSerializer
+    permission_classes = [IsAuthenticated]  # this is open to the public
+
+    # To send email to user
+    def perform_create(self, serializer):
+        custom_form = serializer.save()
+        send_mail(
+            subject=f"contact {custom_form.id} created",
+            message=f"your contact is created by {custom_form.fullname}",
+            from_email= settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[custom_form.email],
+            fail_silently=False,
+        )
+
+# To delete contact and Only admin user can access this privilege
+class DeleteContact(generics.DestroyAPIView):
+    queryset = CustomForm.objects.all()
+    serializer_class = CustomFormSerializer
+    permission_classes = [AllowAny]
+
+# To update contact and Only admin user can access this privilege
+class UpdateContact(generics.UpdateAPIView):
+    queryset = CustomForm.objects.all()
+    serializer_class = CustomFormSerializer
+    permission_classes = [IsAdminUser]
+    http_method_names = ['put']
+
+# To view list of contact and Only admin user can access this privilege
+class ListContactView(generics.ListAPIView):
+    queryset = CustomForm.objects.all()
+    serializer_class = CustomFormSerializer
+    permission_classes = [AllowAny]
