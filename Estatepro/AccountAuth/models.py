@@ -34,12 +34,10 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractUser):
-
     
     first_name = models.CharField(max_length=30, blank=True)
     last_name = models.CharField(max_length=30, blank=True)
     staff_id = models.CharField(max_length=30, blank=True)
-
     date_joined = models.DateTimeField(auto_now_add=True)
     is_superuser = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)

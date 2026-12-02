@@ -166,6 +166,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    # the enable search filter backend for the entire project
+    'DEFAULT_FILTER_BACKENDS': ['rest_framework.filters.SearchFilter'],
     'DEFAULT_AUTHENTICATION_CLASSES': [
         # Replace BasicAuthentication and SessionAuthentication with your JWT/Token class:  to enable jwtAuth  (http, Bearer)
         'rest_framework_simplejwt.authentication.JWTAuthentication',
@@ -201,7 +203,7 @@ SIMPLE_JWT = {
     "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
 }
 
-# to assist 
+# this enable CORS for the entire project
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",

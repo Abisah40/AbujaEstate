@@ -3,7 +3,6 @@ from .models import UserManager,User
 from django.contrib.auth import authenticate
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken, TokenError
-
 import random
 from django.core.mail import send_mail
 from django.utils.timezone import now, timedelta

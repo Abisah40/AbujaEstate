@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from rest_framework.serializers import Serializer
 from .serializers import BoardMemberSerializer
-from rest_framework import generics
+from rest_framework import generics,filters
 from .models import BoardMember
 from rest_framework.permissions import AllowAny,IsAdminUser
 # Create your views here.
@@ -27,4 +27,7 @@ class ListBoardMember(generics.ListAPIView):
     queryset = BoardMember.objects.all()
     permission_classes = [AllowAny]
     serializer_class = BoardMemberSerializer
-    search_fields = ['position']
+
+    # this enable search filter backend for the entire project
+    # filter_backends = [filters.SearchFilter]
+    # search_fields = ['position']

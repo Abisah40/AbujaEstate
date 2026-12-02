@@ -4,7 +4,7 @@ from django.conf import settings
 from .serializers import CustomFormSerializer
 from .models import CustomForm
 from AccountAuth.models import User
-from rest_framework import generics
+from rest_framework import generics,filters
 from rest_framework.permissions import AllowAny,IsAdminUser,IsAuthenticated
 # Create your views here.
 
@@ -43,3 +43,6 @@ class ListContactView(generics.ListAPIView):
     queryset = CustomForm.objects.all()
     serializer_class = CustomFormSerializer
     permission_classes = [AllowAny]
+    # this enable search filter backend for the entire project
+    filter_backends = [filters.SearchFilter]
+    search_fields = ['email','phone_number']
