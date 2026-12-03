@@ -166,8 +166,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-    # the enable search filter backend for the entire project
+    # this enable search filter backend for the entire project
     'DEFAULT_FILTER_BACKENDS': ['rest_framework.filters.SearchFilter'],
+    
     'DEFAULT_AUTHENTICATION_CLASSES': [
         # Replace BasicAuthentication and SessionAuthentication with your JWT/Token class:  to enable jwtAuth  (http, Bearer)
         'rest_framework_simplejwt.authentication.JWTAuthentication',
@@ -190,11 +191,9 @@ EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_HOST = "smtp.gmail.com"
 EMAIL_PORT = 587 #465
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = "isman2890@gmail.com" #your AccountAuth-email@example.com"acount.User"isah22234@gmail.com
-EMAIL_HOST_PASSWORD = "ctlg olze qttu guli" #your-app-password
+EMAIL_HOST_USER = "issmantech@gmail.com" #the senders email
+EMAIL_HOST_PASSWORD = "rwmk sguz edto irdx" #your-app-password
 DEFAULT_FROM_EMAIL = f"Estatepro <{EMAIL_HOST_USER}>"
-
-
 
 
 
