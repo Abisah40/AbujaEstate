@@ -22,10 +22,10 @@ class ContactUs(generics.CreateAPIView):
             #Content of the email
             message=f"Dear {custom_form.fullname}, your request has been successfully submitted. We will get back to you soon.",
             from_email= settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[custom_form.email],
+            recipient_list=[settings.DEFAULT_FROM_EMAIL], #checking the email of the user who submitted the form
             fail_silently=False,
         )
-
+#[custom_form.email],
 # To delete contact and Only admin user can access this privilege
 class DeleteContact(generics.DestroyAPIView):
     queryset = CustomForm.objects.all()
