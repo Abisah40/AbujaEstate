@@ -15,8 +15,10 @@ from datetime import timedelta
 import os
 import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
@@ -27,9 +29,7 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
 DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() in {"true", "1", "yes"}
 
 if not SECRET_KEY:
-    if not DEBUG:
-        raise ImproperlyConfigured("DJANGO_SECRET_KEY must be set in production.")
-    SECRET_KEY = "local-development-only-insecure-key"
+    raise ImproperlyConfigured("DJANGO_SECRET_KEY must be set.")
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -107,7 +107,7 @@ if DATABASE_URL:
             DATABASE_URL,
             conn_max_age=0,
             conn_health_checks=True,
-            ssl_require=True,
+            ssl_require=DATABASE_URL.startswith(("postgres://", "postgresql://")),
         )
     }
 elif DEBUG:
@@ -191,9 +191,12 @@ EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_HOST = "smtp.gmail.com"
 EMAIL_PORT = 587 #465
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = "issmantech@gmail.com" #the senders email
-EMAIL_HOST_PASSWORD = "rwmk sguz edto irdx" #your-app-password
-DEFAULT_FROM_EMAIL = f"Estatepro <{EMAIL_HOST_USER}>"
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+DEFAULT_FROM_EMAIL = os.environ.get(
+    "DEFAULT_FROM_EMAIL",
+    f"Estatepro <{EMAIL_HOST_USER}>",
+)
 
 
 
@@ -207,4 +210,3 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
 ]
-
