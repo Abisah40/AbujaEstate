@@ -17,7 +17,7 @@ class ContactUs(generics.CreateAPIView):
         custom_form = serializer.save()
         send_mail(
             subject=f"Contact request {custom_form.id} received",
-            message=f"Dear {custom_form.fullname}, your request has been successfully submitted. We will get back to you soon.",
+            message=f"{custom_form.fullname},{custom_form.description}",
             from_email= settings.DEFAULT_FROM_EMAIL,
             recipient_list=[settings.DEFAULT_FROM_EMAIL], #[custom_form.email],
             fail_silently=False,
