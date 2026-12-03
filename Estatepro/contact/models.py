@@ -4,7 +4,7 @@ from django.conf import settings
 
 class CustomForm(models.Model):
     fullname = models.CharField()
-    email = models.CharField(unique=True)
+    email = models.CharField()
     phone_number = models.CharField(max_length=15)
     description = models.TextField()
     
